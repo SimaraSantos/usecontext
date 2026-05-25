@@ -1,75 +1,83 @@
-# React + TypeScript + Vite
+# 🌓 React Context API - Dynamic Theme Switcher
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Uma aplicação demonstrativa desenvolvida com **React**, **TypeScript** e **Vite** para exemplificar o uso prático da **Context API** do React (através do hook `useContext`) para o gerenciamento de estado global de temas (Claro e Escuro).
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🎯 Objetivo do Projeto
 
-## React Compiler
+O objetivo principal deste projeto é resolver o problema de *Prop Drilling* (passar propriedades por múltiplos níveis de componentes filhos). Utilizando a Context API, criamos um sistema centralizado de tema onde qualquer componente da aplicação (como o `BotaoTema`) pode ler e alterar o estado visual global instantaneamente.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 🛠️ Tecnologias Utilizadas
 
-Note: This will impact Vite dev & build performances.
+* **React 19 / 18** (Biblioteca SPA)
+* **TypeScript** (Tipagem estática e segurança de código)
+* **Vite** (Ferramenta de build ultra-rápida)
+* **CSS3** (Estilização baseada em classes de tema dinâmicas)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📂 Estrutura de Arquivos (Contexto)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Com base na arquitetura modularizada do projeto, a lógica do tema fica centralizada dentro da pasta `src/contexts/ThemeContext`:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+```text
+src/
+├── assets/
+├── components/
+│   └── BotaoTema.tsx         # Componente isolado que consome e altera o tema
+├── contexts/
+│   └── ThemeContext/
+│       ├── ThemeContext.tsx  # Criação do contexto com React.createContext
+│       ├── ThemeProvider.tsx # Provedor que encapsula a árvore de componentes
+│       └── useTheme.tsx      # Custom Hook para consumo simplificado do tema
+├── App.css
+├── App.tsx                   # Ponto central que envelopa a aplicação com o Provider
+└── main.tsx
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+A arquitetura foi dividida didaticamente em 3 pilares:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+ThemeContext.tsx (O Canal): Cria a definição e o espaço onde a string do tema (light ou dark) e a função toggleTheme ficarão armazenadas.
+
+ThemeProvider.tsx (A Torre de Transmissão): Componente que envolve a aplicação no App.tsx. Ele possui o estado real do tema e o distribui para todos os nós filhos através da propriedade value.
+
+useTheme.tsx (O Receptor): Um Custom Hook que valida se o contexto está sendo usado no lugar correto e simplifica o uso do useContext(ThemeContext) direto nos componentes finais.
+
+
+Exemplo de Uso no Componente:
+
+// src/components/BotaoTema.tsx
+import React from 'react';
+import { useTheme } from '../contexts/ThemeContext/useTheme';
+
+const BotaoTema: React.FC = () => {
+  const { theme, toggleTheme } = useTheme();
+
+  return (
+    <button onClick={toggleTheme} className="theme-toggle-btn">
+      Mudar para tema {theme === 'light' ? 'Escuro' : 'Claro'}
+    </button>
+  );
+};
+
+Como Executar o Projeto:
+
+Clone o repositório:
+git clone [https://github.com/seu-usuario/nome-do-repositorio.git](https://github.com/seu-usuario/nome-do-repositorio.git)
+
+Entre no diretório do projeto:
+cd nome-do-repositorio
+
+Instale as dependências:
+npm install
+
+Inicie o servidor de desenvolvimento (Vite):
+npm run dev
+
+Abra o navegador no endereço indicado pelo terminal.
+
+
+
+
